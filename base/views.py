@@ -93,8 +93,26 @@ def why_us(request):
 def hopitals_near_me(request):
     return render(request, 'base/gurugramhospital.html')
 
-def cardiology(request):
-    return render(request, 'base/cardiology.html')
+def speciality_detail(request, slug):
+    from django.shortcuts import get_object_or_404
+    from .models import Service
+    
+    service = get_object_or_404(Service, slug=slug, is_active=True)
+    
+    context = {
+        'service': service,
+        'features': service.features.all(),
+        'doctors': service.doctors.all(),
+        'teams': service.teams.all(),
+        'treatments': service.treatments.all(),
+        'ailments': service.ailments.all(),
+        'technologies': service.technologies.all(),
+        'accordions': service.accordions.all(),
+        'success_stories': service.success_stories.all(),
+        'subspecializations': service.accordions.filter(section_type='subspecialization'),
+    }
+    
+    return render(request, 'base/speciality-detail.html', context)
 
 def health_checkup(request):
     return render(request, 'base/health-checkup.html')
@@ -115,23 +133,7 @@ def terms_conditions(request):
 def help_desk(request):
     return render(request, 'base/help-desk.html')
 
-def oncology(request):
-    return render(request, 'base/oncology.html')
 
-def neurology(request):
-    return render(request, 'base/neurology.html')
-
-def gastroenterology(request):
-    return render(request, 'base/gastroenterology.html')
-
-def orthopaedics(request):
-    return render(request, 'base/orthopaedics.html')
-
-def urology_nephrology(request):
-    return render(request, 'base/urology_nephrology.html')
-
-def angioplasty(request):
-    return render(request, 'base/angioplasty.html')
 
 def lucknow_hospital(request):
     return render(request, 'base/lucknow-hospital.html')

@@ -58,21 +58,7 @@ urlpatterns = [
 
 
 # speciality routes 
-
-    path('hospitals-near-me/gurugram-hospital/speciality/cardiology',views.cardiology,name='cardiology'),
-
-    path('hospitals-near-me/gurugram-hospital/speciality/oncology/',views.oncology,name='oncology'),
-
-    path('hospitals-near-me/gurugram-hospital/speciality/neurology/',views.neurology,name='neurology'),
-
-    path('hospitals-near-me/gurugram-hospital/speciality/gastroenterology/',views.gastroenterology,name='gastroenterology'),
-
-    path('hospitals-near-me/gurugram-hospital/speciality/orthopaedics/',views.orthopaedics,name='orthopaedics'),
-
-    path('hospitals-near-me/gurugram-hospital/speciality/urology-nephrology/',views.urology_nephrology,name='urology-nephrology'),
-
-    path('hospitals-near-me/gurugram-hospital/speciality/angioplasty/',views.angioplasty,name='angioplasty'),
-
+    path('hospitals-near-me/gurugram-hospital/speciality/<slug:slug>/',views.speciality_detail,name='speciality-detail'),
     path('hospitals-near-me/gurugram-hospital/speciality',views.speciality,name='speciality'),
 
 

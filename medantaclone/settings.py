@@ -116,13 +116,16 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Additional locations of static files
-STATICFILES_DIRS = [
-    # BASE_DIR / 'static',  # Uncomment if you have a project-level static folder
-]
+STATICFILES_DIRS = []
+
+# Don't use STATIC_ROOT in development
+import os
+if DEBUG:
+    STATIC_ROOT = None
 
 # Media files (user uploaded files)
 MEDIA_URL = 'media/'
